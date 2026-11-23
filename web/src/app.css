@@ -1,0 +1,137 @@
+@import '@fontsource-variable/onest';
+@import 'tailwindcss';
+
+/*
+ * Токены дизайна: один фон, один цвет текста, один акцент.
+ * Значения ниже — тема «Бумага» (по умолчанию). Другие темы переопределяют те же переменные
+ * inline-стилем на <html> (см. src/lib/theme.svelte.ts и inline-скрипт в index.html):
+ * все токены выводятся из четырёх цветов — фон, текст, акцент, ошибка (src/lib/themeColors.ts).
+ */
+@theme {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+
+  --color-bg: #f4f5f8;
+  --color-surface: #ffffff;
+  --color-sunken: #e9ebf0;
+  --color-ink: #0e1730;
+  --color-muted: #5f6780;
+  --color-faint: #a2a9ba;
+  --color-accent: #2443e6;
+  --color-accent-hover: #1a35c4;
+  --color-accent-soft: #e2e7fd;
+  --color-error: #d8392b;
+
+  /* Пять размеров шрифта на экране тренировки. */
+  --text-meta: 0.8125rem; /* 13px */
+  --text-meta--line-height: 1.35;
+  --text-ui: 0.9375rem; /* 15px */
+  --text-ui--line-height: 1.4;
+  --text-num: 1.25rem; /* 20px */
+  --text-num--line-height: 1.2;
+  --text-hero: clamp(2.75rem, 7.5vh, 4.5rem);
+  --text-hero--line-height: 1;
+  /* --text-type задаётся переменной --type-size (настройка «размер текста») */
+}
+
+:root {
+  /* Токены, добавленные вместе с темами: используйте их вместо #fff поверх заливок. */
+  --color-on-accent: #ffffff; /* текст/значки на заливке акцентом */
+  --color-on-ink: #ffffff; /* текст на заливке цветом текста (тёмные кнопки, аватар, подсказки) */
+  --color-error-soft: #fbe9e7; /* тусклая подложка ошибки */
+
+  --type-size: clamp(1.5rem, 3.6vh, 2.25rem);
+  /* Единый язык движения: короткие ease-out переходы только по transform/opacity. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 100ms;
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --dur-slow: 300ms;
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Браузер без View Transitions: при смене темы плавно меняются хотя бы фон и текст страницы. */
+@supports not (view-transition-name: none) {
+  body {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+}
+
+/* Смена темы: кросс-фейд всей страницы (только прозрачность), ~200 мс. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+#app {
+  height: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Совместимость с темами: некоторые компоненты задают белый текст поверх заливки акцентом
+ * или цветом текста. В тёмных и жёлтых темах белый там нечитаем, поэтому подменяем его
+ * токенами. В «Бумаге» токены равны #fff — вид не меняется. Когда компоненты перейдут на
+ * var(--color-on-accent) / var(--color-on-ink), этот блок можно удалить.
+ */
+:root[data-theme] .key.next,
+:root[data-theme] .btn.primary,
+:root[data-theme] button.submit {
+  color: var(--color-on-accent);
+}
+:root[data-theme] .btn-dark,
+:root[data-theme] .avatar,
+:root[data-theme] .tip {
+  color: var(--color-on-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

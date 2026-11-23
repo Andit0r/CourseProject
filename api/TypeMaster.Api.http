@@ -1,0 +1,25 @@
+@TypeMaster.Api_HostAddress = http://localhost:5166
+
+POST {{TypeMaster.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+###
+
+POST {{TypeMaster.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+
+###
+
+GET {{TypeMaster.Api_HostAddress}}/api/me
+Accept: application/json
+Authorization: Bearer {{token}}

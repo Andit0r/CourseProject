@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мастер печати</title>
+    <!-- Тема применяется до первой отрисовки, чтобы не мигала «Бумага» (см. src/lib/theme.svelte.ts). -->
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('typemaster.theme.vars') || 'null')
+        if (t && typeof t === 'object' && t.vars && typeof t.vars === 'object') {
+          var r = document.documentElement
+          for (var k in t.vars) {
+            var v = t.vars[k]
+            if (/^--color-[a-z-]+$/.test(k) && /^#[0-9a-f]{6}$/i.test(v)) r.style.setProperty(k, v)
+          }
+          if (/^[a-z]+$/.test(t.theme)) r.setAttribute('data-theme', t.theme)
+          if (t.scheme === 'dark' || t.scheme === 'light') {
+            r.setAttribute('data-scheme', t.scheme)
+            r.style.colorScheme = t.scheme
+          }
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html {
+        background: var(--color-bg, #f4f5f8);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

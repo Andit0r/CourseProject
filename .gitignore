@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.log
+
+# Local environment and editor files
+.env
+.env.*
+appsettings.*.local.json
+.idea/
+.DS_Store
+
+# Portable Node.js
+.node/

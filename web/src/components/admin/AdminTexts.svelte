@@ -13,7 +13,7 @@
   const PAGE_SIZE = 20
   const KIND_CHIPS: { id: TextKind | ''; label: string }[] = [{ id: '', label: 'Все' }, ...KINDS.map((k) => ({ id: k, label: KIND_LABEL[k] }))]
 
-  // ---- категории (для фильтра и диалогов) ----
+  // Категории — для фильтра и диалогов.
   let cats = $state<AdminCategory[]>([])
   let catsState = $state<'loading' | 'ready' | 'error'>('loading')
   let catsAttempt = $state(0)
@@ -36,7 +36,6 @@
     return () => ctrl.abort()
   })
 
-  // ---- фильтры ----
   let kind = $state<TextKind | ''>('')
   let language = $state<TextLanguage | ''>('')
   let categoryId = $state('')
@@ -77,7 +76,6 @@
     return () => clearTimeout(t)
   })
 
-  // ---- тексты ----
   let items = $state<AdminText[]>([])
   let total = $state(0)
   let status = $state<'loading' | 'ready' | 'error'>('loading')
@@ -122,7 +120,6 @@
     page = 1
   }
 
-  // ---- диалоги ----
   let editing = $state<AdminText | 'new' | null>(null)
   let bulkOpen = $state(false)
 

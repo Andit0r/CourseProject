@@ -23,7 +23,6 @@ import jsCode from '../data/code/js.json'
 import sqlCode from '../data/code/sql.json'
 import pyCode from '../data/code/py.json'
 
-/** Детерминированный генератор (mulberry32). */
 function seeded(seed: number): () => number {
   let a = seed >>> 0
   return () => {
@@ -34,7 +33,6 @@ function seeded(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
-/** rnd, возвращающий заданные значения по кругу. */
 function seq(...vals: number[]): () => number {
   let i = 0
   return () => vals[i++ % vals.length]
@@ -63,14 +61,12 @@ describe('цитаты: выбор по длине', () => {
   })
 
   it('не повторяет только что показанную цитату', () => {
-    // rnd = 0 всегда берёт первую из подходящих — но первая и есть предыдущая
     const first = pickQuote(items, 'short', null, () => 0)!
     expect(first.t).toBe(items[0].t)
     for (let i = 0; i < 20; i++) {
       const next = pickQuote(items, 'short', first.t, seeded(i))!
       expect(next.t).not.toBe(first.t)
     }
-    // цепочка из 200 выборов: соседние никогда не совпадают
     let prev: string | null = null
     const rnd = seeded(11)
     for (let i = 0; i < 200; i++) {
@@ -133,7 +129,6 @@ describe('код: данные и клавиатура', () => {
     expect(hintFor('code', '|')!.key.base).toBe('\\')
     expect(hintFor('code', '\n')!.key.id).toBe('enter')
     expect(hintFor('code', '"')!.shiftKey?.id).toBe('lshift')
-    // в обычной английской раскладке Enter нет
     expect(LAYOUTS.en.lookup.has('\n')).toBe(false)
   })
 
@@ -164,10 +159,9 @@ describe('TypingSession: автоотступ в режиме «Код»', () =>
     expect(s.handleKey('\n', 800)).toBe('typed')
     expect(s.input).toBe('if (a) {\n    ')
     expect(s.nextChar).toBe('b')
-    expect(s.keys).toHaveLength(9) // 8 символов + Enter, без 4 пробелов
+    expect(s.keys).toHaveLength(9)
     expect(s.autoCount).toBe(4)
     expect(s.errorCount).toBe(0)
-    // верных набранных символов — 9, пробелы отступа не в счёт
     expect(s.correctChars).toBe(9)
   })
 
@@ -265,16 +259,15 @@ describe('работа над ошибками: weakWords', () => {
     expect(w[0]).toBeCloseTo(1)
     expect(w[1]).toBeCloseTo(0.5)
     expect((w[2] + w[3]) / total).toBeCloseTo(0.1)
-    // ни одной слабой буквы в словах — равные веса
     expect(wordWeights(['дом', 'кот'], [wk('ы', 0.5)])).toEqual([1, 1])
   })
 
   it('pickWeighted: выбор по накопленным весам и исключение предыдущего', () => {
     const w = [1, 2, 1]
     expect(pickWeighted(w, -1, () => 0)).toBe(0)
-    expect(pickWeighted(w, -1, () => 0.3)).toBe(1) // 1.2 из 4
+    expect(pickWeighted(w, -1, () => 0.3)).toBe(1)
     expect(pickWeighted(w, -1, () => 0.9)).toBe(2)
-    expect(pickWeighted(w, 1, () => 0.3)).toBe(0) // без 1: 0.6 из 2
+    expect(pickWeighted(w, 1, () => 0.3)).toBe(0)
     expect(pickWeighted(w, 1, () => 0.6)).toBe(2)
     expect(pickWeighted(w, 0, () => 0.9999999)).toBe(2)
   })
@@ -294,7 +287,6 @@ describe('работа над ошибками: weakWords', () => {
         if (/[ыщ]/.test(w)) withWeak++
       }
     }
-    // слабые буквы есть в 3 словах из 10, но таких слов в тексте ~90%
     expect(withWeak / total).toBeGreaterThan(0.8)
   })
 

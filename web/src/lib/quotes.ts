@@ -90,9 +90,6 @@ export function specialChars(text: string): string[] {
   return [...seen]
 }
 
-// ---- загрузка ----
-// Источник — сервер или, при отказе, встроенные файлы (см. content.ts).
-
 /** Цитаты языка; тексты нормализованы к символам клавиатуры. */
 export async function loadQuotes(lang: Lang): Promise<TextItem[]> {
   const items = await loadContent('quotes', lang)

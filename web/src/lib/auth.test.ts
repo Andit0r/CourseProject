@@ -5,7 +5,6 @@ import { keyStats, type Keystroke, type RunSummary } from './metrics'
 import { buildResultPayload } from './results'
 import { TypingSession } from './typing.svelte'
 
-// ---- localStorage для node-окружения ----
 class MemStorage {
   private m = new Map<string, string>()
   getItem(k: string) {
@@ -119,12 +118,12 @@ describe('keyStats', () => {
   })
   it('TypingSession запоминает ожидаемый символ каждого нажатия', () => {
     const s = new TypingSession('Ab c', { kind: 'words', count: 2 })
-    s.handleKey('a', 0) // ошибка: ожидалась «A»
+    s.handleKey('a', 0)
     s.handleKey('Backspace', 10)
     s.handleKey('A', 20)
     s.handleKey('b', 30)
     s.handleKey(' ', 40)
-    s.handleKey('x', 50) // ошибка на «c», забег закончен
+    s.handleKey('x', 50)
     expect(s.keys.map((k) => k.ch)).toEqual(['A', 'A', 'b', ' ', 'c'])
     expect(keyStats(s.keys)).toEqual([
       { key: 'a', hits: 1, misses: 1 },

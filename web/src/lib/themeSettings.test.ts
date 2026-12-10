@@ -79,7 +79,6 @@ describe('mergeOnLogin', () => {
     expect(r.push).toBe(false)
     expect(r.settings.theme).toBe('glacier')
     expect(r.settings.sound).toEqual({ kind: 'tick', volume: 0.9 })
-    // кастомных цветов на сервере нет — остаются локальные
     expect(r.settings.custom).toEqual(custom.custom)
   })
 

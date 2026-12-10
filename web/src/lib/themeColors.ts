@@ -46,8 +46,6 @@ export const TOKEN_NAMES: (keyof ThemeTokens)[] = [
   'error-soft',
 ]
 
-// ---- hex ----
-
 type RGB = [number, number, number]
 
 /** Привести ввод к виду #rrggbb (нижний регистр). Принимает #rgb, rgb, #rrggbb, rrggbb. Иначе null. */
@@ -73,8 +71,6 @@ function rgbToHex([r, g, b]: RGB): string {
       .padStart(2, '0')
   return '#' + c(r) + c(g) + c(b)
 }
-
-// ---- яркость и контраст (WCAG 2.x) ----
 
 const toLinear = (v: number) => {
   const s = v / 255
@@ -106,8 +102,6 @@ export function contrast(a: string, b: string): number {
 export function schemeOf(bg: string): Scheme {
   return luminance(bg) > 0.179 ? 'light' : 'dark'
 }
-
-// ---- OKLab и смешивание ----
 
 type Lab = [number, number, number]
 
@@ -169,8 +163,6 @@ function readableMix(ink: string, bg: string, t: number): string {
   return c
 }
 
-// ---- вывод токенов ----
-
 const WHITE = '#ffffff'
 const BLACK = '#000000'
 
@@ -230,8 +222,6 @@ export function deriveTokens(base: BaseColors): ThemeTokens {
   }
 }
 
-// ---- проверка контраста ----
-
 export interface ContrastCheck {
   key: 'text' | 'accent' | 'error'
   ratio: number
@@ -252,8 +242,6 @@ export function checkContrast(base: BaseColors): ContrastCheck[] {
 export function formatRatio(r: number): string {
   return (Math.floor(r * 10) / 10).toFixed(1).replace('.', ',')
 }
-
-// ---- готовые темы ----
 
 export type PresetId = 'paper' | 'glacier' | 'keycaps' | 'ink' | 'dusk' | 'night'
 export type ThemeId = PresetId | 'custom'

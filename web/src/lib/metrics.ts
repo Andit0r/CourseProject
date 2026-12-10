@@ -25,7 +25,6 @@ export interface KeyStat {
 export function keyStats(keys: Keystroke[], limit = 100): KeyStat[] {
   const map = new Map<string, KeyStat>()
   for (const k of keys) {
-    // Пробельные символы (пробел, перевод строки в коде) в статистику клавиш не идут.
     if (!k.ch || /^\s$/.test(k.ch)) continue
     const key = k.ch.toLowerCase()
     let s = map.get(key)

@@ -143,7 +143,6 @@
     border-radius: 14px;
     background: var(--color-surface);
     color: var(--color-ink);
-    /* плавающий слой поверх затемнения — та же лёгкая тень, что у окна входа */
     box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
   }
   .dlg:focus {

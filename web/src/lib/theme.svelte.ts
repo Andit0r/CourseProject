@@ -25,8 +25,6 @@ function snapshot(): AppearanceSettings {
   return $state.snapshot(appearance) as AppearanceSettings
 }
 
-// ---- применение к странице ----
-
 /** Применить тему к документу. animate — плавная смена (кросс-фейд через View Transitions, если есть). */
 export function applyTheme(animate = false): void {
   if (typeof document === 'undefined') return
@@ -70,8 +68,6 @@ function writeVars(): void {
   }
 }
 
-// ---- сохранение ----
-
 function saveLocal(): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(snapshot()))
@@ -89,7 +85,7 @@ function schedulePush(): void {
   pushTimer = setTimeout(() => {
     pushTimer = null
     if (!auth.user) return
-    // ошибки сети и 404 (бэкенд ещё не готов) — молча, повторим при следующем изменении
+    // ошибки сети и 404 — молча, повторим при следующем изменении
     saveSettings(snapshot()).catch(() => {})
   }, 600)
 }
@@ -100,8 +96,6 @@ function commit(animate = false): void {
   saveLocal()
   schedulePush()
 }
-
-// ---- действия ----
 
 export function setTheme(id: ThemeId): void {
   if (appearance.theme === id) return
@@ -149,8 +143,6 @@ export function setVolume(v: number): void {
   saveLocal()
   schedulePush()
 }
-
-// ---- синхронизация с аккаунтом ----
 
 let syncGen = 0
 

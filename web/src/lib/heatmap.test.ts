@@ -91,7 +91,6 @@ describe('summarize / формулировки', () => {
   })
   it('топ-3 с рукой и рядом', () => {
     const keys = [...miss('ы', 4), ...miss('ъ', 3), ...miss('щ', 2), ...miss('ф')]
-    // ы — левая рука, ъ/щ — правая: руки разные, ряды разные, фразы про руку нет
     expect(summarize(buildHeatmap(keys, 'ru'))).toBe('Чаще всего промахи на «ы», «ъ» и «щ».')
     const right = [...miss('ъ', 4), ...miss('щ', 3), ...miss('х', 2), ...miss('ф')]
     expect(summarize(buildHeatmap(right, 'ru'))).toBe('Чаще всего промахи на «ъ», «щ» и «х» — это правая рука, верхний ряд.')

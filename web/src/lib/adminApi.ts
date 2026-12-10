@@ -139,7 +139,6 @@ const list = <T>(r: T[] | null | undefined): T[] => (Array.isArray(r) ? r : [])
 export const adminApi = {
   stats: (signal?: AbortSignal) => request<AdminStats>('/admin/stats', { auth: true, signal }),
 
-  // ---- пользователи ----
   users: async (f: UserFilter = {}, signal?: AbortSignal) =>
     paged(
       await request<Paged<AdminUser>>(
@@ -157,20 +156,17 @@ export const adminApi = {
   userResults: async (id: Id, take = 50, signal?: AbortSignal) =>
     list(await request<AdminUserResult[]>(`/admin/users/${seg(id)}/results${buildQuery({ take: clampTake(take) })}`, { auth: true, signal })),
 
-  // ---- модерация ----
   suspicious: async (take = 50, signal?: AbortSignal) =>
     list(await request<SuspiciousResult[]>(`/admin/results/suspicious${buildQuery({ take: clampTake(take) })}`, { auth: true, signal })),
   moderate: (id: Id, action: ModerationAction) =>
     request<ModerationResponse>(`/admin/results/${seg(id)}/${action}`, { method: 'POST', auth: true }),
 
-  // ---- категории ----
   categories: async (signal?: AbortSignal) => list(await request<AdminCategory[]>('/admin/categories', { auth: true, signal })),
   createCategory: (body: CategoryPayload) => request<{ id: Id }>('/admin/categories', { method: 'POST', body, auth: true }),
   updateCategory: (id: Id, body: CategoryPayload) =>
     request<unknown>(`/admin/categories/${seg(id)}`, { method: 'PUT', body, auth: true }),
   deleteCategory: (id: Id) => request<unknown>(`/admin/categories/${seg(id)}`, { method: 'DELETE', auth: true }),
 
-  // ---- тексты ----
   texts: async (f: TextFilter = {}, signal?: AbortSignal) =>
     paged(
       await request<Paged<AdminText>>(

@@ -73,7 +73,6 @@
     return () => ctrl.abort()
   })
 
-  // ---- действия ----
   type Pending = { kind: 'block' | 'unblock' | 'admin' | 'user'; user: AdminUser }
   let pending = $state<Pending | null>(null)
 

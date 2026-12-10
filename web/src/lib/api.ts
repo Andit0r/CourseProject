@@ -46,8 +46,6 @@ export class ApiError extends Error {
   }
 }
 
-// ---- токен ----
-
 export function getToken(): string | null {
   try {
     return localStorage.getItem(TOKEN_KEY)
@@ -64,8 +62,6 @@ export function setToken(token: string | null): void {
     /* хранилище недоступно (приватный режим и т.п.) — живём без запоминания */
   }
 }
-
-// ---- разбор ошибок ----
 
 export type ErrorContext = 'login' | 'register' | 'session' | 'default'
 
@@ -101,8 +97,6 @@ export function errorMessage(status: number, serverMessage?: string | null, cont
       return preferServer ? server : `Что-то пошло не так (код ${status}).`
   }
 }
-
-// ---- запрос ----
 
 export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
@@ -154,8 +148,6 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   }
   return data as T
 }
-
-// ---- рейтинг и статистика ----
 
 export type LeaderboardPeriod = 'day' | 'week' | 'all'
 export type LeaderboardMetric = 'speed' | 'accuracy'
@@ -216,8 +208,6 @@ export interface ResultItem {
 
 const q = (v: string | number) => encodeURIComponent(String(v))
 
-// ---- эндпоинты ----
-
 export const api = {
   login: (username: string, password: string) =>
     request<AuthResponse>('/auth/login', { method: 'POST', body: { username, password }, context: 'login' }),
@@ -230,8 +220,7 @@ export const api = {
   },
   saveResult: (payload: ResultPayload) =>
     request<{ id: number | string }>('/results', { method: 'POST', body: payload, auth: true, context: 'session' }),
-  /** Слабые клавиши пользователя (только с ≥10 нажатиями), по убыванию доли промахов. */
-  /** Без клавиш с нулём промахов: буква без ошибок не бывает «слабой» (клиентская защита). */
+  /** Слабые клавиши (≥10 нажатий, есть промахи), по убыванию доли промахов. */
   getWeakKeys: async (take = 5): Promise<WeakKey[]> => {
     const keys = await request<WeakKey[]>(`/results/me/weak-keys?take=${encodeURIComponent(String(take))}`, {
       auth: true,

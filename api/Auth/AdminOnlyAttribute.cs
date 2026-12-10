@@ -7,9 +7,8 @@ using TypeMaster.Api.Data;
 namespace TypeMaster.Api.Auth;
 
 /// <summary>
-/// Пускает к действию только администратора. Роль и блокировка проверяются по БД на каждом запросе,
-/// а не по claim в токене: разжалованный или заблокированный админ теряет доступ сразу, не дожидаясь конца токена.
-/// Дополняет [Authorize] (оно отдаёт 401 для запросов без валидного JWT) и сам тоже не пропускает анонимов.
+/// Пускает только администратора. Роль и блокировка проверяются по БД, а не по claim в токене,
+/// поэтому разжалованный или заблокированный админ теряет доступ сразу.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, Inherited = true)]
 public sealed class AdminOnlyAttribute : Attribute, IAsyncActionFilter

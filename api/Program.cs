@@ -11,8 +11,7 @@ using TypeMaster.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Jwt:Key из appsettings.json годится для разработки; в рабочей среде его задают
-// через переменную окружения Jwt__Key или user-secrets.
+// Jwt:Key из appsettings.json — только для разработки; в рабочей среде задаётся через Jwt__Key или user-secrets.
 var jwt = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
     ?? throw new InvalidOperationException("Не задана секция конфигурации Jwt.");
 
@@ -83,6 +82,7 @@ app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 
 // Сжатие после обработки ошибок и до CORS: заголовки CORS добавляются к ответу независимо от сжатия.
 app.UseResponseCompression();
+
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();

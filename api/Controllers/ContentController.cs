@@ -35,8 +35,6 @@ public class ContentController(AppDbContext db) : ControllerBase
             return BadRequest(new { message = "Сочетание kind и language не поддерживается: для words и quotes допустимо ru или en, для code — cs, js, sql или py." });
         }
 
-        // Только опубликованные тексты из всех категорий с нужными kind и language; порядок по Id.
-        // Проекция сразу в два нужных поля, без загрузки сущностей и лишних колонок.
         var categories = db.TextCategories.AsNoTracking()
             .Where(c => c.Kind == kind && c.Language == language);
 

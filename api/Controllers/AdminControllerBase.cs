@@ -24,9 +24,7 @@ public abstract class AdminControllerBase : ControllerBase
     // SQL Server отдаёт datetime2 без признака UTC; помечаем явно, чтобы в JSON была зона.
     protected static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
 
-    /// <summary>
-    /// Целочисленный параметр строки запроса: нет параметра — значение по умолчанию, мусор или пустое значение — 400.
-    /// </summary>
+    /// <summary>Целочисленный параметр строки запроса: нет параметра — значение по умолчанию, мусор или пустое значение — 400.</summary>
     protected bool TryReadInt(string name, int defaultValue, int min, int max, out int value, out ActionResult? error)
     {
         value = defaultValue;
@@ -62,9 +60,8 @@ public abstract class AdminControllerBase : ControllerBase
         ex.InnerException is SqlException { Number: 2601 or 2627 };
 
     /// <summary>
-    /// Входит в критическую секцию изменений администраторов (блокировка/роль). Вызывать внутри транзакции:
-    /// блокировка снимается при её завершении. Заодно повторно проверяет, что сам исполнитель всё ещё
-    /// разблокированный администратор (его могли разжаловать между фильтром и этим местом).
+    /// Критическая секция изменений администраторов; вызывать внутри транзакции, блокировка снимается при её завершении.
+    /// Повторно проверяет, что исполнитель всё ещё разблокированный администратор.
     /// </summary>
     protected async Task<ActionResult?> EnterAdminCriticalSectionAsync(AppDbContext db, CancellationToken ct)
     {

@@ -195,7 +195,6 @@ export class Survival {
     return true
   }
 
-  // ---- управление ----
   start(): void {
     if (this.phase !== 'idle') return
     this.phase = 'running'
@@ -266,7 +265,6 @@ export class Survival {
     this.version++
   }
 
-  // ---- ввод ----
   /** Видно ли слово игроку (его левый край уже на поле). */
   private visible(w: SWord): boolean {
     return w.x < this.width
@@ -330,7 +328,6 @@ export class Survival {
     return { kind: 'saved', word: hit }
   }
 
-  // ---- метрики ----
   get accuracy(): number {
     const total = this.correct + this.errors
     return total === 0 ? 100 : (this.correct / total) * 100

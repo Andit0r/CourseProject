@@ -1,6 +1,5 @@
-// Единый язык движения: короткие (150–300 мс) ease-out переходы только по transform/opacity.
-// Svelte-переходы идут через Web Animations, глобальное правило reduced-motion из app.css
-// на них не действует — поэтому проверяем медиазапрос здесь и оставляем только смену прозрачности.
+// Переходы 150–300 мс ease-out по transform/opacity. Svelte-переходы идут через Web Animations,
+// и reduced-motion из app.css на них не действует — поэтому медиазапрос проверяется здесь.
 import type { TransitionConfig } from 'svelte/transition'
 
 /** cubic-bezier(0.22, 1, 0.36, 1) — та же кривая, что и --ease-out в app.css. */

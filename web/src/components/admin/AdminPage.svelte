@@ -49,7 +49,6 @@
     return false
   }
 
-  // ---- счётчики ----
   let stats = $state<AdminStats | null>(null)
   let statsVer = $state(0)
 
@@ -83,7 +82,6 @@
       : [],
   )
 
-  // ---- вкладки ----
   const tabButtons: Partial<Record<AdminTab, HTMLButtonElement>> = $state({})
   let plateX = $state(0)
   let plateW = $state(0)
@@ -117,7 +115,7 @@
     if (isAdminHash(location.hash)) tab = adminTabFromHash(location.hash)
   }
 
-  // ---- результаты пользователя (открываются из «Проверки» и «Пользователей») ----
+  // Результаты пользователя открываются из «Проверки» и «Пользователей».
   let resultsOf = $state<{ id: Id; username: string } | null>(null)
   /** Номер изменения из окна результатов: вкладка «Проверка» перезагружает список. */
   let resultsChanged = $state(0)

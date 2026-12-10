@@ -1,10 +1,7 @@
-// Чистая логика панели администратора: вкладки и хэш, query-строки, подписи, даты,
-// обрезка текста, клиентская валидация текстов и категорий, разбор списка для массового добавления.
+// Чистая логика панели администратора: вкладки, запросы, подписи, даты, валидация, массовое добавление.
 import { ApiError } from './api'
 import { pluralRu } from './metrics'
 import type { AdminText, TextKind, TextLanguage } from './adminApi'
-
-// ---- вкладки ----
 
 export type AdminTab = 'review' | 'users' | 'texts' | 'categories'
 
@@ -34,8 +31,6 @@ export function adminTabHash(tab: AdminTab): string {
   return `#/admin/${tab}`
 }
 
-// ---- запросы ----
-
 export type QueryValue = string | number | boolean | null | undefined
 
 /** «?a=1&b=x» без пустых значений (null, undefined, '' и строки из пробелов); пусто — ''. */
@@ -59,8 +54,7 @@ export function authFailure(e: unknown): 'logout' | 'forbidden' | null {
   return null
 }
 
-// Общий разборщик ошибок (api.ts) подставляет «логин занят» на 409 с нерусским текстом сервера —
-// в админке это сбивает с толку. Такие подстановки заменяем на понятное сообщение по месту.
+// На 409 общий разборщик (api.ts) подставляет «логин занят» — в админке заменяем на сообщение по месту.
 const AUTH_GUESSES = new Set(['Этот логин уже занят.', 'Эта почта уже используется.'])
 
 /** Текст ошибки для показа в админке. `conflict` — что сказать на 409 без русского текста сервера. */
@@ -72,8 +66,6 @@ export function adminErrorText(e: unknown, conflict = 'Действие конф
   return e instanceof Error && e.message ? e.message : 'Что-то пошло не так.'
 }
 
-// ---- пагинация ----
-
 export function pageCount(total: number, pageSize: number): number {
   if (!Number.isFinite(total) || total <= 0 || pageSize <= 0) return 1
   return Math.max(1, Math.ceil(total / pageSize))
@@ -84,8 +76,6 @@ export function pageLabel(page: number, total: number, pageSize: number): string
   const pages = pageCount(total, pageSize)
   return `стр. ${Math.min(Math.max(1, page), pages)} из ${pages}`
 }
-
-// ---- подписи ----
 
 export const KIND_LABEL: Record<TextKind, string> = { words: 'Слова', quotes: 'Цитаты', code: 'Код' }
 export const KINDS: readonly TextKind[] = ['words', 'quotes', 'code']
@@ -146,8 +136,6 @@ export function bulkResultText(created: number, skipped: number): string {
   return `Добавлено ${Math.max(0, created)}, пропущено ${Math.max(0, skipped)}`
 }
 
-// ---- даты ----
-
 const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
 const pad2 = (n: number) => String(n).padStart(2, '0')
 
@@ -173,8 +161,6 @@ export function formatWhen(iso: string | null | undefined, now: Date = new Date(
   const base = `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`
   return `${d.getFullYear() === now.getFullYear() ? base : `${base} ${d.getFullYear()}`}, ${time}`
 }
-
-// ---- тексты ----
 
 /** Одна строка для таблицы: пробелы и переводы строк схлопнуты, длиннее `max` — с многоточием. */
 export function previewText(content: string, max = 70): string {
@@ -268,8 +254,6 @@ export function bulkLineCount(raw: string): number {
     .split(/\r\n?|\n/)
     .filter((l) => l.trim() !== '').length
 }
-
-// ---- категории ----
 
 export interface CategoryForm {
   name: string

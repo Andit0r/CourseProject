@@ -105,7 +105,7 @@ describe('TypingSession', () => {
     expect(s.status).toBe('paused')
     expect(s.elapsed(9000)).toBe(2000)
     expect(s.tick(30_000)).toBe(false)
-    s.handleKey('a', 10_000) // любая клавиша снимает паузу
+    s.handleKey('a', 10_000)
     expect(s.status).toBe('running')
     expect(s.elapsed(11_000)).toBe(3000)
     s.togglePause(11_000)
@@ -280,7 +280,6 @@ describe('списки слов (режим «Время» и «Слова»)', 
     const fixed = () => 0.42
     expect(makeWords('ru', 30, fixed)).toBe(makeWords('ru', 30, fixed))
     expect(makeWords('en', 30, seeded(99))).toBe(makeWords('en', 30, seeded(99)))
-    // Константный rnd не должен давать повтор подряд.
     const zero = makeWords('en', 20, () => 0).split(' ')
     for (let i = 1; i < zero.length; i++) expect(zero[i]).not.toBe(zero[i - 1])
   })

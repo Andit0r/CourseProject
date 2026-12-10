@@ -46,7 +46,6 @@ function make(over: Partial<SurvivalOptions> = {}, seed = 1): Survival {
   })
 }
 
-/** Движок с заданными словами вручную. */
 function fixed(words: { text: string; x: number; lane?: number }[], over: Partial<SurvivalOptions> = {}): Survival {
   const g = make(over)
   g.words = words.map((w, i) => ({ id: 100 + i, text: w.text, lane: w.lane ?? i % 5, x: w.x, w: measure(w.text) }))
@@ -125,7 +124,6 @@ describe('поле и спавн', () => {
       let maxWords = 0
       for (let t = 0; t < 120000 && g.phase === 'running'; t += 16) {
         g.step(16)
-        // быстрый игрок убирает ближайшее слово каждые ~700 мс
         if (Math.floor(t / 16) % 44 === 0) {
           const tg = g.target()
           if (tg) {
@@ -150,7 +148,7 @@ describe('поле и спавн', () => {
     g.start()
     g['nextSpawnMs' as never] = 0 as never
     g.step(16)
-    expect(g.words.length).toBe(1) // 930 + w(76) + gap > 1000 → занято
+    expect(g.words.length).toBe(1)
     g.words[0].x = 800
     for (let i = 0; i < 10; i++) g.step(16)
     expect(g.words.length).toBe(2)
@@ -164,7 +162,7 @@ describe('поле и спавн', () => {
       g.step(16)
       const texts = g.words.map((w) => w.text)
       expect(new Set(texts).size).toBe(texts.length)
-      g.words.forEach((w) => (w.x = Math.max(w.x, 200))) // граница не достигается
+      g.words.forEach((w) => (w.x = Math.max(w.x, 200)))
     }
   })
 
@@ -199,7 +197,7 @@ describe('ввод и цель', () => {
       { text: 'дом', x: 100, lane: 2 },
     ])
     g.start()
-    expect(g.target()?.text).toBe('дом') // пустой префикс: ближайшее
+    expect(g.target()?.text).toBe('дом')
     g.type('к')
     expect(g.target()?.text).toBe('котёл')
     expect(g.nextChar()).toBe('о')
@@ -235,7 +233,7 @@ describe('ввод и цель', () => {
       { text: 'дом', x: 300, lane: 1 },
     ])
     g.type('к')
-    expect(g.phase).toBe('running') // первый символ запускает игру
+    expect(g.phase).toBe('running')
     g.type('о')
     g.type('т')
     const r = g.submit()
@@ -369,7 +367,7 @@ describe('конец игры', () => {
   it('итог: метрики', () => {
     const g = fixed([{ text: 'кот', x: 600 }])
     g.start()
-    for (let i = 0; i < 20; i++) g.step(50) // 1000 мс
+    for (let i = 0; i < 20; i++) g.step(50)
     for (const c of 'кот') g.type(c)
     g.submit()
     const s = g.summary()
@@ -405,9 +403,6 @@ describe('ресайз', () => {
   })
 })
 
-// ---- симуляция игроков ----
-
-/** Безупречный игрок: печатает ближайшее к границе слово и пробел, cps знаков в секунду. */
 function simulate(difficulty: Difficulty, cps: number, maxSec: number, seed: number) {
   const g = make({ difficulty, lanes: 5 }, seed)
   const msPerChar = 1000 / cps
@@ -481,8 +476,6 @@ describe('симуляция игроков', () => {
     expect(DENSITY).toBe(5)
   })
 })
-
-// ---- результат, рекорд, настройки ----
 
 describe('результат и рекорд', () => {
   it('тело для API: режим, язык, score = спасённые слова', () => {
@@ -565,7 +558,6 @@ describe('пауза и ввод', () => {
     g.start()
     g.type('к')
     g.pause()
-    // движок на паузе ввод не принимает; UI по keyEffect не вызывает type/submit/backspace
     expect(g.type('щ')).toBe(false)
     g.backspace()
     expect(g.submit().kind).toBe('ignored')

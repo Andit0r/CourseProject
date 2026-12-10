@@ -25,7 +25,6 @@
     onnavigate('train')
   }
 
-  // ---- меню пользователя ----
   let menuOpen = $state(false)
   let menuRoot: HTMLDivElement | undefined = $state()
   let menuButton: HTMLButtonElement | undefined = $state()
@@ -239,7 +238,6 @@
     padding: 6px;
     border-radius: 12px;
     background: var(--color-surface);
-    /* плавающий слой — лёгкая тень, как у панели настроек */
     box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
     display: flex;
     flex-direction: column;

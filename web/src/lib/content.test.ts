@@ -113,7 +113,7 @@ describe('loadContent', () => {
     await vi.advanceTimersByTimeAsync(FALLBACK_TTL_MS * 10)
     await loadContent('quotes', 'ru')
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    await loadContent('quotes', 'en') // другой ключ — другой запрос
+    await loadContent('quotes', 'en')
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
@@ -187,7 +187,6 @@ describe('словарь слов (wordBank)', () => {
     const out = makeWords('ru', 100).split(' ')
     expect(out).toHaveLength(100)
     expect(out.every((w) => set.has(w))).toBe(true)
-    // уже собранный текст не меняется, снимок словаря прошлого забега остаётся прежним
     expect(makeWords('ru', 5, () => 0, ['а', 'б', 'в'])).toBe('а б а б а')
     expect(makeWeakText(getWords('ru'), [{ key: 'с', hits: 1, misses: 1, missRate: 1 }], 5).split(' ')).toHaveLength(5)
   })
@@ -236,7 +235,7 @@ describe('peekContent и гонки переключения языка', () => 
     fetchMock.mockResolvedValue(json({ items: [{ t: 'a', s: null }] }))
     expect(peekContent('code', 'js')).toBeNull()
     const p = loadContent('code', 'js')
-    expect(peekContent('code', 'js')).toBeNull() // ещё грузится
+    expect(peekContent('code', 'js')).toBeNull()
     await p
     expect(peekContent('code', 'js')).toEqual([{ t: 'a', s: null }])
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -261,7 +260,6 @@ describe('peekContent и гонки переключения языка', () => 
     const js = loadContent('code', 'js')
     resolvers.js(json({ items: [{ t: 'JS', s: null }] }))
     resolvers.cs(json({ items: [{ t: 'CS', s: null }] }))
-    // устаревший (cs) пришёл позже актуального (js) — данные не перепутаны; отбрасывает его счётчик в App
     expect(await js).toEqual([{ t: 'JS', s: null }])
     expect(await cs).toEqual([{ t: 'CS', s: null }])
     expect(fetchMock).toHaveBeenCalledTimes(2)

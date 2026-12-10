@@ -9,8 +9,7 @@ using TypeMaster.Api.Models;
 
 namespace TypeMaster.Api.Controllers;
 
-// Намеренно без [ApiController]: его автоматический 400 отдаёт ProblemDetails,
-// а контракт требует ответ вида { message }. Поэтому валидация выполняется вручную.
+// Намеренно без [ApiController]: его автоматический 400 отдаёт ProblemDetails, а контракт требует ответ вида { message }.
 [Route("api/results")]
 [Authorize]
 public class ResultsController(AppDbContext db) : ControllerBase

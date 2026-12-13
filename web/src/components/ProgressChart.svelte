@@ -31,7 +31,7 @@
   const tipShift = $derived(hover === null ? '-50%' : hover <= 1 ? '-18%' : hover >= n - 2 ? '-82%' : '-50%')
 
   function describe(s: DaySlot): string {
-    return s.empty ? `${dayTitle(s.date)}: тренировок не было` : `${dayTitle(s.date)}: ${formatWpm(s.avgWpm)} зн/мин ÷ 5, ${runsCount(s.count)}`
+    return s.empty ? `${dayTitle(s.date)}: тренировок не было` : `${dayTitle(s.date)}: ${formatWpm(s.avgWpm)} WPM, ${runsCount(s.count)}`
   }
 </script>
 
@@ -96,7 +96,7 @@
         {#if hv.empty}
           без тренировок
         {:else}
-          <span class="tnum">{formatWpm(hv.avgWpm)} зн/мин ÷ 5 · {runsCount(hv.count)}</span>
+          <span class="tnum">{formatWpm(hv.avgWpm)} WPM · {runsCount(hv.count)}</span>
         {/if}
       </div>
     {/if}
@@ -111,7 +111,7 @@
 </div>
 
 <table class="sr-only">
-  <caption>Средняя скорость по дням, знаков в минуту ÷ 5</caption>
+  <caption>Средняя скорость по дням, WPM</caption>
   <thead>
     <tr><th scope="col">Дата</th><th scope="col">Скорость</th><th scope="col">Забегов</th></tr>
   </thead>

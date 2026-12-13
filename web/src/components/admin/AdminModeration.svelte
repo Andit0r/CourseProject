@@ -103,7 +103,7 @@
         </div>
         <dl class="nums">
           <div>
-            <dt class="text-meta text-muted">зн/мин ÷ 5</dt>
+            <dt class="text-meta text-muted">WPM</dt>
             <dd class="big tnum font-bold">{formatWpm(r.wpm)}</dd>
           </div>
           <div>

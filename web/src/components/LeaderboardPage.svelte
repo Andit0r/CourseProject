@@ -168,7 +168,7 @@
               <th scope="col" class="c-rank">№</th>
               <th scope="col" class="c-name">Игрок</th>
               <th scope="col" class="c-num" class:cur={metric === 'speed'} aria-sort={metric === 'speed' ? 'descending' : undefined}
-                >зн/мин ÷ 5</th
+                >WPM</th
               >
               <th scope="col" class="c-num" class:cur={metric === 'accuracy'} aria-sort={metric === 'accuracy' ? 'descending' : undefined}
                 >Точность</th

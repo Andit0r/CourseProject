@@ -98,8 +98,8 @@
   const tiles = $derived(
     stats
       ? [
-          { label: 'Средняя скорость', value: formatWpm(stats.avgWpm), note: 'зн/мин ÷ 5 · 30 дней', accent: false },
-          { label: 'Лучший результат', value: formatWpm(stats.bestWpm), note: 'зн/мин ÷ 5', accent: true },
+          { label: 'Средняя скорость', value: formatWpm(stats.avgWpm), note: 'WPM · 30 дней', accent: false },
+          { label: 'Лучший результат', value: formatWpm(stats.bestWpm), note: 'WPM', accent: true },
           { label: 'Точность', value: formatPct(stats.avgAccuracy), note: 'за 30 дней', accent: false },
           { label: 'Время за практикой', value: formatPractice(stats.practiceSeconds), note: 'всего', accent: false },
           { label: 'Рекорд в выживании', value: formatBestSurvival(stats.bestSurvival), note: 'за один забег', accent: false },
@@ -165,7 +165,7 @@
         <section class="panel blk" style:--i="5" aria-labelledby="progress-title">
           <div class="head">
             <h2 id="progress-title" class="text-ui font-semibold">Прогресс за 14 дней</h2>
-            <p class="text-meta text-muted">средняя скорость за день, зн/мин ÷ 5</p>
+            <p class="text-meta text-muted">средняя скорость за день, WPM</p>
           </div>
           <ProgressChart slots={days} />
           {#if !hasRecent}
@@ -206,7 +206,7 @@
               <tr>
                 <th scope="col" class="c-date">Дата</th>
                 <th scope="col">Режим</th>
-                <th scope="col" class="c-num">зн/мин ÷ 5</th>
+                <th scope="col" class="c-num">WPM</th>
                 <th scope="col" class="c-num">Точность</th>
               </tr>
             </thead>

@@ -168,7 +168,7 @@
         disabled={catsState === 'error' && cats.length === 0}
       >
         <option value="">Все категории</option>
-        {#each catOptions as c (c.id)}<option value={String(c.id)}>{c.name}</option>{/each}
+        {#each catOptions as c (c.id)}<option value={String(c.id)}>{language ? c.name : `${c.name} · ${LANGUAGE_LABEL[c.language] ?? c.language}`}</option>{/each}
       </select>
     </label>
     <label class="a-select">

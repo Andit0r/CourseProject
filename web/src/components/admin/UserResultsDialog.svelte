@@ -85,7 +85,7 @@
         <tr>
           <th scope="col" class="w-when">Дата</th>
           <th scope="col">Режим</th>
-          <th scope="col" class="num w-num">зн/мин ÷ 5</th>
+          <th scope="col" class="num w-num">WPM</th>
           <th scope="col" class="num w-num hide-sm">Точность</th>
           <th scope="col" class="num w-num hide-md">Ровность</th>
           <th scope="col" class="num w-err hide-md">Ошибок</th>
